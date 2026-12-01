@@ -54,7 +54,7 @@
           "codigo": "APP.392.170",
           "nome": "Excel Avançado",
           "periodo": "Turma APP.392.170",
-          "status": "Concluída",
+          "status": "concluida",
           "descricao": "Materiais, atividades e referências da turma APP.392.170.",
           "disciplinas": [],
           "gruposMateriais": [
@@ -281,7 +281,7 @@
           "codigo": "QUA.368.087",
           "nome": "Operador de Computadores - Hidro-Juquiri",
           "periodo": "Turma QUA.368.087",
-          "status": "Ativa",
+          "status": "ativa",
           "descricao": "Materiais, atividades e referências da turma QUA.368.087.",
           "disciplinas": [],
           "gruposMateriais": [
@@ -471,7 +471,7 @@
           "codigo": "QUA.311.026",
           "nome": "Assistente de Informática - BENEVIDES",
           "periodo": "",
-          "status": "Ativa",
+          "status": "ativa",
           "descricao": "Materiais, atividades e referências da turma QUA.311.026.",
           "disciplinas": [],
           "gruposMateriais": [
@@ -537,7 +537,7 @@
           "codigo": "TEC.032.038",
           "nome": "Informática",
           "periodo": "Turma TEC.032.038",
-          "status": "Ativa",
+          "status": "ativa",
           "descricao": "Conteúdos e materiais organizados por disciplina da turma TEC.032.038.",
           "disciplinas": [
             {
@@ -794,7 +794,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "status": "em_andamento"
             }
           ],
           "gruposMateriais": []

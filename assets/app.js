@@ -8,6 +8,7 @@ let DATA = {
 
 let SITE = {};
 let searchTerm = "";
+let classFilter = "ativas";
 
 const app = document.querySelector("#main-content");
 const nav = document.querySelector(".main-nav");
@@ -202,6 +203,57 @@ function allDisciplines() {
   );
 }
 
+
+/* =========================================================
+   STATUS DE TURMAS E DISCIPLINAS
+   ========================================================= */
+
+function normalizeStatus(value = "") {
+  return String(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_");
+}
+
+function getClassStatus(turma) {
+  const status = normalizeStatus(turma?.status || "ativa");
+  if (["concluida", "concluido"].includes(status)) return "concluida";
+  if (["arquivada", "arquivado"].includes(status)) return "arquivada";
+  return "ativa";
+}
+
+function getDisciplineStatus(disciplina) {
+  const status = normalizeStatus(disciplina?.status || "em_andamento");
+  if (["concluida", "concluido"].includes(status)) return "concluida";
+  if (["nao_iniciada", "nao_iniciado"].includes(status)) return "nao_iniciada";
+  return "em_andamento";
+}
+
+function statusLabel(status, entity = "class") {
+  if (entity === "discipline") {
+    return {
+      concluida: "Concluída",
+      nao_iniciada: "Não iniciada",
+      em_andamento: "Em andamento"
+    }[status] || "Em andamento";
+  }
+
+  return {
+    ativa: "Ativa",
+    concluida: "Concluída",
+    arquivada: "Arquivada"
+  }[status] || "Ativa";
+}
+
+function statusBadge(status, entity = "class") {
+  const className = entity === "discipline"
+    ? `status-${status}`
+    : `status-${status}`;
+
+  return `<span class="badge status-badge ${className}">${escapeHTML(statusLabel(status, entity))}</span>`;
+}
 
 /* =========================================================
    MATERIAIS
@@ -1444,8 +1496,19 @@ function renderCourse(id) {
   const cat =
     getCategory(c.categoria);
 
-  const classes =
-    c.turmas || [];
+  const allCourseClasses = c.turmas || [];
+  const classCounts = {
+    ativas: allCourseClasses.filter(t => getClassStatus(t) === "ativa").length,
+    concluidas: allCourseClasses.filter(t => getClassStatus(t) === "concluida").length,
+    arquivadas: allCourseClasses.filter(t => getClassStatus(t) === "arquivada").length
+  };
+  const classes = allCourseClasses.filter(t => {
+    if (classFilter === "todas") return true;
+    return getClassStatus(t) === (
+      classFilter === "concluidas" ? "concluida" :
+      classFilter === "arquivadas" ? "arquivada" : "ativa"
+    );
+  });
 
   const technical =
     c.categoria === "tecnico";
@@ -1514,10 +1577,10 @@ function renderCourse(id) {
 
             ${icon("fa-users")}
 
-            ${classes.length}
+            ${allCourseClasses.length}
 
             ${
-              classes.length === 1
+              allCourseClasses.length === 1
                 ? "turma"
                 : "turmas"
             }
@@ -1571,82 +1634,63 @@ function renderCourse(id) {
 
 
       ${
-        classes.length
+        allCourseClasses.length
           ? `
-            <div class="data-list">
-
-              ${classes.map(t => `
-
-                <article class="data-row">
-
-                  <div class="row-icon">
-                    ${icon("fa-users")}
-                  </div>
-
-
-                  <div class="row-copy">
-
-                    <h3>
-                      ${escapeHTML(t.nome)}
-                    </h3>
-
-                    <p>
-                      ${escapeHTML(t.codigo)}
-                      ·
-                      ${escapeHTML(t.periodo || "")}
-                    </p>
-
-                  </div>
-
-
-                  <div class="row-end">
-
-                    ${
-                      technical &&
-                      t.disciplinas?.length
-                        ? `
-                          <span class="badge">
-                            ${t.disciplinas.length}
-                            disciplinas
-                          </span>
-                        `
-                        : ""
-                    }
-
-
-                    <a
-                      class="btn btn-primary btn-small"
-                      href="#/turma/${escapeHTML(t.id)}"
-                    >
-                      Abrir turma
-                      ${icon("fa-arrow-right")}
-                    </a>
-
-                  </div>
-
-                </article>
-
-              `).join("")}
-
+            <div class="class-filter-bar" role="group" aria-label="Filtrar turmas">
+              <button type="button" class="class-filter ${classFilter === "ativas" ? "active" : ""}" data-class-filter="ativas">
+                Em andamento <span>${classCounts.ativas}</span>
+              </button>
+              <button type="button" class="class-filter ${classFilter === "concluidas" ? "active" : ""}" data-class-filter="concluidas">
+                Concluídas <span>${classCounts.concluidas}</span>
+              </button>
+              <button type="button" class="class-filter ${classFilter === "arquivadas" ? "active" : ""}" data-class-filter="arquivadas">
+                Arquivadas <span>${classCounts.arquivadas}</span>
+              </button>
+              <button type="button" class="class-filter ${classFilter === "todas" ? "active" : ""}" data-class-filter="todas">
+                Todas <span>${allCourseClasses.length}</span>
+              </button>
             </div>
+
+            ${
+              classes.length
+                ? `<div class="data-list">
+                    ${classes.map(t => {
+                      const tStatus = getClassStatus(t);
+                      const doneDisciplines = (t.disciplinas || []).filter(d => getDisciplineStatus(d) === "concluida").length;
+                      return `
+                        <article class="data-row">
+                          <div class="row-icon">${icon("fa-users")}</div>
+                          <div class="row-copy">
+                            <h3>${escapeHTML(t.nome)}</h3>
+                            <p>${escapeHTML(t.codigo)} · ${escapeHTML(t.periodo || "Período não informado")}</p>
+                          </div>
+                          <div class="row-end class-row-end">
+                            ${statusBadge(tStatus)}
+                            ${
+                              technical && t.disciplinas?.length
+                                ? `<span class="badge">${doneDisciplines}/${t.disciplinas.length} disciplinas concluídas</span>`
+                                : ""
+                            }
+                            <a class="btn btn-primary btn-small" href="#/turma/${escapeHTML(t.id)}">
+                              Abrir turma ${icon("fa-arrow-right")}
+                            </a>
+                          </div>
+                        </article>
+                      `;
+                    }).join("")}
+                  </div>`
+                : `<div class="empty compact">
+                    <div class="empty-icon">${icon("fa-users")}</div>
+                    <h2>Nenhuma turma nesta categoria</h2>
+                    <p>Não há turmas ${classFilter === "concluidas" ? "concluídas" : classFilter === "arquivadas" ? "arquivadas" : "em andamento"} para este curso.</p>
+                  </div>`
+            }
           `
           : `
             <div class="empty">
-
-              <div class="empty-icon">
-                ${icon("fa-users")}
-              </div>
-
-              <h2>
-                Nenhuma turma cadastrada
-              </h2>
-
-              <p>
-                As turmas deste curso serão
-                exibidas aqui quando forem
-                adicionadas ao catálogo.
-              </p>
-
+              <div class="empty-icon">${icon("fa-users")}</div>
+              <h2>Nenhuma turma cadastrada</h2>
+              <p>As turmas deste curso serão exibidas aqui quando forem adicionadas ao catálogo.</p>
             </div>
           `
       }
@@ -1654,6 +1698,13 @@ function renderCourse(id) {
     </section>
 
   `;
+
+  document.querySelectorAll("[data-class-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+      classFilter = button.dataset.classFilter;
+      renderCourse(id);
+    });
+  });
 }
 
 
@@ -1783,19 +1834,13 @@ function renderClass(id) {
 
 
                           <p>
-
-                            ${escapeHTML(
-                              d.cargaHoraria ||
-                              "Carga horária a definir"
-                            )}
-
-                            ·
-
-                            ${escapeHTML(
-                              d.descricao || ""
-                            )}
-
+                            ${escapeHTML(d.cargaHoraria || "Carga horária a definir")}
+                            ${d.descricao ? ` · ${escapeHTML(d.descricao)}` : ""}
                           </p>
+
+                          <div class="discipline-row-status">
+                            ${statusBadge(getDisciplineStatus(d), "discipline")}
+                          </div>
 
                         </div>
 
@@ -2042,6 +2087,11 @@ function renderDiscipline(id) {
 
         </div>
 
+
+        <div class="detail-fact">
+          <span>Status</span>
+          <strong>${statusBadge(getDisciplineStatus(d), "discipline")}</strong>
+        </div>
 
         <div class="detail-fact">
 

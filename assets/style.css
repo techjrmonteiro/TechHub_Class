@@ -2950,3 +2950,128 @@ code {
     min-height: 30px;
   }
 }
+
+
+/* =========================================================
+   STATUS DE TURMAS E DISCIPLINAS
+   ========================================================= */
+
+.status-badge {
+  width: fit-content;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.status-ativa,
+.status-em_andamento {
+  color: #087443;
+  background: #e8f7ef;
+  border-color: #c8ead7;
+}
+
+.status-concluida {
+  color: #31558e;
+  background: #edf3fc;
+  border-color: #d5e1f2;
+}
+
+.status-arquivada,
+.status-nao_iniciada {
+  color: #68738f;
+  background: #f0f2f6;
+  border-color: #e0e4ec;
+}
+
+.heading-status {
+  display: flex;
+  align-items: center;
+  margin-top: 13px;
+}
+
+.class-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 17px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.class-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #65718b;
+  font-size: 11px;
+  font-weight: 700;
+  transition: .18s ease;
+}
+
+.class-filter span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #edf1f8;
+  color: #52617e;
+  font-size: 10px;
+}
+
+.class-filter:hover {
+  background: #f3f7ff;
+  color: var(--navy);
+}
+
+.class-filter.active {
+  border-color: #cfe0fa;
+  background: #eaf3ff;
+  color: var(--navy);
+}
+
+.class-filter.active span {
+  background: var(--navy);
+  color: #fff;
+}
+
+.class-row-end {
+  flex-wrap: wrap;
+}
+
+.discipline-row-status {
+  margin-top: 8px;
+}
+
+.data-row .row-copy {
+  min-width: 0;
+}
+
+.detail-fact .status-badge {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+@media (max-width: 700px) {
+  .class-filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .class-filter {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .class-row-end {
+    align-items: flex-start;
+  }
+}
