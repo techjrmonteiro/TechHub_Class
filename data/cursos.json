@@ -1,4 +1,3 @@
-
 {
   "categorias": [
     {
@@ -449,7 +448,7 @@
                       "nome": "Atividade Final",
                       "tipo": "XLSX",
                       "url": "./materiais/qualificacao-profissional/operador-computador/QUA-368-087/OPERADOR DE COMPUTADORES - Atividade Avaliativa de Excel.xlsx",
-                      "tamanho": "17,5 KB"
+                      "tamanho": ""
                     }
                   ]
                 }
@@ -461,12 +460,60 @@
     },
     {
       "id": "assistente-informatica",
-      "nome": "Assistente em Informática",
+      "nome": "Assistente de Informática",
       "categoria": "qualificacao-profissional",
       "descricao": "Formação e qualificação de conhecimentos e práticas relacionadas à informática.",
       "status": "Ativo",
       "icone": "fa-computer",
-      "turmas": []
+      "turmas": [
+        {
+          "id": "qua-311.026",
+          "codigo": "QUA.311.026",
+          "nome": "Assistente de Informática - BENEVIDES",
+          "periodo": "",
+          "status": "Ativa",
+          "descricao": "Materiais, atividades e referências da turma QUA.311.026.",
+          "disciplinas": [],
+          "gruposMateriais": [
+            {
+              "id": "apostilas",
+              "nome": "Apostilas",
+              "descricao": "Apostilas e materiais principais utilizados durante o curso.",
+              "icone": "fa-book",
+              "materiais": [
+                {
+                  "id": "assistente-informática-apostila",
+                  "nome": "Apostila ",
+                  "descricao": "Material didático.",
+                  "arquivos": [
+                    {
+                      "id": "ai-apostila-pdf",
+                      "nome": "Apostila do Curso",
+                      "tipo": "PDF",
+                      "url": "",
+                      "tamanho": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "exercicios",
+              "nome": "Exercícios",
+              "descricao": "Exercícios Práticos.",
+              "icone": "fa-file-pen",
+              "materiais": []
+            },
+            {
+              "id": "avaliacoes",
+              "nome": "Atividades Avaliativas",
+              "descricao": "Atividades avaliativas do curso.",
+              "icone": "fa-file-lines",
+              "materiais": []
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "desenvolvimento-de-sistemas",
